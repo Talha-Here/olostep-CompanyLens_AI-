@@ -29,12 +29,29 @@ class OlostepError(Exception):
         self.details = details
 
 
+def _resolve_api_key(explicit: str | None = None) -> str:
+    if explicit and explicit.strip():
+        return explicit.strip()
+    env_key = (os.getenv("OLOSTEP_API_KEY") or "").strip()
+    if env_key:
+        return env_key
+    try:
+        import streamlit as st
+
+        secrets = getattr(st, "secrets", None)
+        if secrets is not None and "OLOSTEP_API_KEY" in secrets:
+            return str(secrets["OLOSTEP_API_KEY"]).strip()
+    except Exception:
+        pass
+    return ""
+
+
 class OlostepClient:
     def __init__(self, api_key: str | None = None, *, timeout: int = DEFAULT_TIMEOUT):
-        self.api_key = (api_key or os.getenv("OLOSTEP_API_KEY") or "").strip()
+        self.api_key = _resolve_api_key(api_key)
         if not self.api_key:
             raise OlostepError(
-                "OLOSTEP_API_KEY is missing. Add it to your .env file and restart the app."
+                "OLOSTEP_API_KEY is missing. Set it in .env locally or in Streamlit Cloud Secrets."
             )
         self.timeout = timeout
         self.session = requests.Session()
