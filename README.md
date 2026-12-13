@@ -2,7 +2,7 @@
 
 > Enter a company name. Get a comprehensive, real-time, source-backed company intelligence report powered by [Olostep](https://olostep.com).
 
-**Live demo:** [https://complanylens.streamlit.app/](https://complanylens.streamlit.app/)
+**Live demo:** [https://companylens.streamlit.app/](https://companylens.streamlit.app/)
 
 ## Demo
 
