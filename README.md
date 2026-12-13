@@ -2,7 +2,14 @@
 
 > Enter a company name. Get a comprehensive, real-time, source-backed company intelligence report powered by [Olostep](https://olostep.com).
 
-**Live demo:** [https://complanylens.streamlit.app/](https://companylens.streamlit.app/)
+**Live demo:** [https://complanylens.streamlit.app/](https://complanylens.streamlit.app/)
+
+## Demo
+
+<video src="CompanyLens_Promo.mp4" controls autoplay muted loop playsinline width="100%">
+  Your browser does not support the video tag.
+  <a href="CompanyLens_Promo.mp4">Watch the CompanyLens promo</a>
+</video>
 
 ## What it does
 
